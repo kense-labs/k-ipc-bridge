@@ -1,7 +1,7 @@
 namespace ipc_bridge;
 
 import std;
-import .internal.core;
+import .internal.ipc_bridge_core;
 
 struct ForwardResult {
     ok:          bool = false,
@@ -24,7 +24,7 @@ fn forward_frame(dst_alive: bool, frame: const u8[:]) -> ForwardResult {
     if frame.len < 4 || frame[0] != 75 || frame[1] != 1 {
         return ForwardResult { ok: false, rc: 2, payload_len: 0 };
     }
-    let plen = core::u16_be(frame, 2);
+    let plen = ipc_bridge_core::u16_be(frame, 2);
     if 4 + plen != frame.len {
         return ForwardResult { ok: false, rc: 3, payload_len: 0 };
     }

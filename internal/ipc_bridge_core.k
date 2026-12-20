@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_bridge_core;
 
 import std;
 
