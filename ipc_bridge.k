@@ -9,7 +9,7 @@ struct ForwardResult {
     payload_len: i64  = 0,
 }
 
-fn bridge_diagnostic(rc: i64) -> const u8[:] {
+inline fn bridge_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "destination runtime disconnected"; }
     if rc == 2 { return "invalid bridge frame header or version"; }
@@ -17,7 +17,7 @@ fn bridge_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // frame: [magic=75('K'), ver=1, len_hi, len_lo, payload...]
-fn forward_frame(dst_alive: bool, frame: const u8[:]) -> ForwardResult {
+inline fn forward_frame(dst_alive: bool, frame: const u8[:]) -> ForwardResult {
     if !dst_alive {
         return ForwardResult { ok: false, rc: 1, payload_len: 0 };
     }
